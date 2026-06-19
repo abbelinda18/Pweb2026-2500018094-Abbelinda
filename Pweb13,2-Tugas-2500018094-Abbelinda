@@ -1,0 +1,52 @@
+<?php
+
+function hitungRataRata($nilai)
+{
+    return array_sum($nilai) / count($nilai);
+}
+
+$mahasiswa = [
+    "Andi" => [80, 85, 90],
+    "Budi" => [75, 70, 85],
+    "Citra" => [90, 95, 88],
+    "Dewi" => [85, 80, 82]
+];
+
+?><!DOCTYPE html><html>
+<head>
+    <title>Data Nilai Mahasiswa</title>
+    <style>
+        table{
+            border-collapse: collapse;
+            width: 70%;
+        }
+        th, td{
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th{
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body><h2>Data Nilai Mahasiswa</h2><table>
+<tr>
+    <th>Nama</th>
+    <th>Nilai 1</th>
+    <th>Nilai 2</th>
+    <th>Nilai 3</th>
+    <th>Rata-rata</th>
+</tr><?php
+foreach($mahasiswa as $nama => $nilai)
+{
+    echo "<tr>";
+    echo "<td>$nama</td>";
+    echo "<td>".$nilai[0]."</td>";
+    echo "<td>".$nilai[1]."</td>";
+    echo "<td>".$nilai[2]."</td>";
+    echo "<td>".number_format(hitungRataRata($nilai),2)."</td>";
+    echo "</tr>";
+}
+?></table></body>
+</html>
